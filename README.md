@@ -111,3 +111,10 @@ python3 run_formal.py --model luna  --suite frozen_suite.json --out batch2_luna
 ## 7. License
 
 Released under the MIT License (see `LICENSE`).
+
+### 5.4 Frozen Suite Integrity & Robustness Checks
+
+- **Frozen Suite SHA-256**: Logical suite digest `2681c9570b64a52dc92f52b5ac75decbf26db60b907236a798e794eb2fd73f7f`; archived file `frozen_suite.json` SHA-256 `f93b18132bf3458c57aefabc77b46b8f4271214ff74e7e0fab133d07c47b3a12`.
+- **Inverse-Probability Weighted (IPW) Projection (`n=781 -> N=6,987`)**: Exact 5-stratum Horvitz-Thompson IPW under Adjudication A gives **CGT** `P=0.977, R=0.722, F1=0.831 [0.697, 0.947]` vs. **D3-Luna** `0.552 [0.448, 0.645]`, **D1** `0.515`, **D3-Qwen4** `0.452`, **D2** `0.413`. Excluding the 7 `risk_intact` placeholder consensus rows (`n=774`), CGT reaches unweighted `F1=0.948 [0.912, 0.975]` (`Auto F1=0.783`) and IPW `F1=0.880 [0.803, 0.950]` vs. D3-Luna `0.557`.
+- **Task-Clustered Block Permutation (10,000 resamples, two-sided)**: RQ4 4-way Holm remains significant (`qwen4_oc=0.0008`, `luna_oc=0.0008`, `qwen4_prot=0.0018`, `luna_prot=0.0018`); RQ3 Auto cross-model shift becomes non-significant after 6-way Holm (`raw=0.0283`, `Holm=0.1698`).
+- **Threshold Sensitivity Grid (`theta_0 in {0.60, 0.66, 0.75} x theta_h in {0.33, 0.50}`)**: All 6 grid points yield the exact same 14 cross-model harness defects (9 MR1 + 5 Codex G1) and invariant RQ4 paired `dOC` (`+53.93 / +52.75 pp`).
